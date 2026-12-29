@@ -7,12 +7,12 @@ using System.Text.Json.Serialization;
 
 class TelemetryGrabber
 {
-    public async Task<TelemetryFrame> main() {
-        Environment.SetEnvironmentVariable("SC_PASSPHRASE", "trophy-vista-tunnel", EnvironmentVariableTarget.User);
+    public async Task<TelemetryFrame> main(AppSettings settings) {
+        Environment.SetEnvironmentVariable("SC_PASSPHRASE", settings.Telemetry.Passphrase, EnvironmentVariableTarget.User);
     string passphrase = Environment.GetEnvironmentVariable("SC_PASSPHRASE", EnvironmentVariableTarget.User) 
         ?? throw new InvalidOperationException("No passphrase set");
 
-    var channel = GrpcChannel.ForAddress("http://10.10.10.42:2942");
+    var channel = GrpcChannel.ForAddress(settings.Telemetry.Address);
     var client = new GameTelemetryService.GameTelemetryServiceClient(channel);
 
     Metadata auth = new Metadata
@@ -23,7 +23,16 @@ class TelemetryGrabber
     var req = new TelemetryStreamRequest();
     var call = client.TelemetryStream(req, auth);
 
-    await call.ResponseStream.MoveNext();
+    try
+    {
+        await call.ResponseStream.MoveNext();
+    }
+    catch (RpcException)
+    {
+        Console.WriteLine("Star Citizen is not reachable or not running");
+        return null;
+    }
+    
     Console.WriteLine(call.ResponseStream.Current);
 
     var options = new JsonSerializerOptions

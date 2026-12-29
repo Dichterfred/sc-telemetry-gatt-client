@@ -1,7 +1,7 @@
 public class AppSettings
 {
     public TelemetrySettings Telemetry { get; set; } = new();
-    public BleSettings Ble { get; set; } = new();
+    public GATT GATT { get; set; } = new();
 }
 
 public class TelemetrySettings
@@ -10,7 +10,7 @@ public class TelemetrySettings
     public string Passphrase { get; set; } = "";
 }
 
-public class BleSettings
+public class GATT
 {
     public int SendIntervalMs { get; set; } = 1000;
     public string ServiceUUID {get; set;} = "";

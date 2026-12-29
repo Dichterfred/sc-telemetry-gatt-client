@@ -33,10 +33,8 @@ var settings = new ConfigurationBuilder()
 if (checkSettings(settings)) return;
 
 
-//var serviceUUID = new Guid("c3ca0231-dff3-4108-a650-ddfc4adf62e9");
-var serviceUUID = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa");
-//var characteristicsUUID = new Guid("5f9c88ba-b5d6-402e-b8bb-2afd0e32030a");
-var characteristicsUUID = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaab");
+var serviceUUID = new Guid(settings.GATT.ServiceUUID);
+var characteristicsUUID = new Guid(settings.GATT.characteristicsUUID);
 
 int textType = 1;
 
@@ -107,7 +105,8 @@ serviceProvider.StopAdvertising();
 
 async Task<byte[]> getTelemetry(TelemetryGrabber grabber)
 {
-    var frame = await grabber.main();
+    var frame = await grabber.main(settings);
+    if (frame == null) throw new Exception("No Data recieved");
     if (frame.Game.State != "GAME_STATE_IN_GAME") return [0x00];
     
     var Vitals = frame.Actor.Vitals;
@@ -155,13 +154,13 @@ bool checkSettings(AppSettings settings)
     return true;
 }
 
-if (string.IsNullOrWhiteSpace(settings.Ble.ServiceUUID))
+if (string.IsNullOrWhiteSpace(settings.GATT.ServiceUUID))
 {
     Console.WriteLine("Bitte eine gültige ServiceUUID eintragen");
     return true;
 }
 
-if (string.IsNullOrWhiteSpace(settings.Ble.characteristicsUUID))
+if (string.IsNullOrWhiteSpace(settings.GATT.characteristicsUUID))
 {
     Console.WriteLine("Bitte eine gültige CharacteristicsUUID eintragen");
     return true;

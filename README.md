@@ -14,7 +14,7 @@ All needed app settings are to be made in [appSettings.json](./appsettings.json)
         "Adress" : "172.0.0.1:2942", 
         "Passphrase": ""    
     },
-    "Gatt" : {
+    "GATT" : {
         "ServiceUUID" : "",         // created with CMD or (https://www.uuidgenerator.net/)
         "CharacteristicsUUID" : "",
         "SendIntervall": 1000
