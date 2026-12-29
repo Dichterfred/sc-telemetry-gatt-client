@@ -1,21 +1,4 @@
-﻿
-/*
-Demo Payload:
-    Byte	Inhalt	                    Beispiel
-    0-1	Kennung „SC“	                53 43
-    2	Version	                        02
-    3	Zähler, bei jedem Paket +1	    00
-    4	Hunger in %	                    34 (52)
-    5	Durst in %	                    33 (51)
-    6	Gesundheit in %	                5C (92)
-    7	Herzfrequenz in bpm	            3D (61)
-    8	Textart: 1 = Name, 2 = Location	02
-    9	Teil-Index und Anzahl der Teile	01 (Teil 1 von 1)
-    10	Text-ID, bei neuem Text ändern	01
-    11-26	Text in UTF-8, max. 16 Byte	Levski
-*/
-
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Runtime.InteropServices.WindowsRuntime;
 using Microsoft.Extensions.Configuration;
 using Payload;
@@ -120,7 +103,7 @@ async Task<byte[]> getTelemetry(TelemetryGrabber grabber)
             (int)Math.Floor(Vitals.Thirst.Current),
             (int)Math.Floor(Vitals.Health.Current),
             (int)Math.Floor(Vitals.HeartRate),
-            0x01,
+            textType,
             01,
             frame.Actor.State.PlayerName
         );
@@ -138,9 +121,6 @@ async Task<byte[]> getTelemetry(TelemetryGrabber grabber)
         );
         textType --;
     }
-
-    
-    
     return payload.getPayloadAsBytes();
 }
 

@@ -35,8 +35,11 @@ namespace Payload
                 payload1.textType,
                 payload1.indexPart,
                 payload1.locationID,
-                payload1.locationText[0]
             };
+            foreach (var item in payload1.locationText)
+            {
+                a.Append(item);
+            }
             return a;
         }
 
