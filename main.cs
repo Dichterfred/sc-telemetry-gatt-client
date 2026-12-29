@@ -15,11 +15,22 @@ Demo Payload:
     11-26	Text in UTF-8, max. 16 Byte	Levski
 */
 
+using System.ComponentModel;
 using System.Runtime.InteropServices.WindowsRuntime;
+using Microsoft.Extensions.Configuration;
 using Payload;
 using Windows.Devices.Bluetooth;
 using Windows.Devices.Bluetooth.GenericAttributeProfile;
 using Windows.Storage.Streams;
+
+var settings = new ConfigurationBuilder()
+    .SetBasePath(AppContext.BaseDirectory)
+    .AddJsonFile("appsettings.json", optional: false)
+    .AddEnvironmentVariables()
+    .Build()
+    .Get<AppSettings>() ?? new AppSettings();
+
+if (checkSettings(settings)) return;
 
 
 //var serviceUUID = new Guid("c3ca0231-dff3-4108-a650-ddfc4adf62e9");
@@ -132,4 +143,29 @@ async Task<byte[]> getTelemetry(TelemetryGrabber grabber)
     
     
     return payload.getPayloadAsBytes();
+}
+
+
+
+bool checkSettings(AppSettings settings)
+{
+    if (string.IsNullOrWhiteSpace(settings.Telemetry.Passphrase))
+{
+    Console.WriteLine("Bitte Passphrase in appsettings.json eintragen");
+    return true;
+}
+
+if (string.IsNullOrWhiteSpace(settings.Ble.ServiceUUID))
+{
+    Console.WriteLine("Bitte eine gültige ServiceUUID eintragen");
+    return true;
+}
+
+if (string.IsNullOrWhiteSpace(settings.Ble.characteristicsUUID))
+{
+    Console.WriteLine("Bitte eine gültige CharacteristicsUUID eintragen");
+    return true;
+}
+
+return false;
 }

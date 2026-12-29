@@ -18,7 +18,11 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="11.0.1" />
     <Protobuf Include="Protos/**/*.proto" ProtoRoot="Protos" GrpcServices="Client" />
+    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
   
   </ItemGroup>
 

@@ -1,12 +1,9 @@
-using System.Net;
-using Google.Protobuf.WellKnownTypes;
 using Grpc.Core;
 using Grpc.Net.Client;
 using Sc.Game.Telemetry.V1;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Windows.Services.Maps.OfflineMaps;
-using Google.Protobuf;
+
 
 class TelemetryGrabber
 {
